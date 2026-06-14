@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LyricsVerse</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+header{
+padding:15px 20px;
+background:#111827;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+color:#60a5fa;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:15px;
+}
+
+.hero{
+padding:50px 20px;
+text-align:center;
+}
+
+.hero h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.controls{
+padding:20px;
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+justify-content:center;
+}
+
+input,select{
+padding:12px;
+border:none;
+border-radius:8px;
+}
+
+.song-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:20px;
+}
+
+.song{
+background:#1e293b;
+padding:15px;
+border-radius:10px;
+}
+
+.lang{
+background:#2563eb;
+display:inline-block;
+padding:4px 8px;
+border-radius:20px;
+font-size:12px;
+margin-bottom:10px;
+}
+
+.auth-box{
+max-width:400px;
+margin:20px auto;
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+}
+
+.auth-box input,
+.auth-box button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+}
+
+button{
+cursor:pointer;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#111827;
+margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🎵 LyricsVerse</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Artists</a>
+<a href="#">Favorites</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>LyricsVerse</h1>
+<p>Hindi • Assamese • English Lyrics</p>
+</section>
+
+<div class="auth-box">
+<h2>Login / Register</h2>
+
+<input type="email" id="email" placeholder="Email">
+
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="register()">Register</button>
+
+<button onclick="login()">Login</button>
+</div>
+
+<div class="controls">
+<input type="text" id="search" placeholder="Search songs...">
+
+<select id="language">
+<option value="all">All Languages</option>
+<option value="English">English</option>
+<option value="Hindi">Hindi</option>
+<option value="Assamese">Assamese</option>
+</select>
+</div>
+
+<div class="song-grid" id="songs"></div>
+
+<footer>
+© 2026 LyricsVerse
+</footer>
+
+<script>
+
+const songs = [
+{
+title:"Amazing Grace",
+artist:"John Newton",
+language:"English",
+lyrics:"Amazing grace how sweet the sound..."
+},
+{
+title:"Yeshu Tera Naam",
+artist:"Hindi Worship",
+language:"Hindi",
+lyrics:"यीशु तेरा नाम सबसे महान..."
+},
+{
+title:"মোৰ যীচু",
+artist:"Assamese Gospel",
+language:"Assamese",
+lyrics:"মোৰ যীচু মোৰ ত্ৰাণকৰ্তা..."
+}
+];
+
+function loadSongs(){
+
+const search =
+document.getElementById("search")
+.value.toLowerCase();
+
+const lang =
+document.getElementById("language")
+.value;
+
+const container =
+document.getElementById("songs");
+
+container.innerHTML="";
+
+songs
+.filter(song => {
+
+const searchMatch =
+song.title.toLowerCase().includes(search);
+
+const langMatch =
+lang==="all" ||
+song.language===lang;
+
+return searchMatch && langMatch;
+
+})
+.forEach(song => {
+
+container.innerHTML += `
+<div class="song">
+<div class="lang">${song.language}</div>
+<h3>${song.title}</h3>
+<p>${song.artist}</p>
+<br>
+<p>${song.lyrics}</p>
+<button onclick="addFavorite('${song.title}')">
+❤ Favorite
+</button>
+</div>
+`;
+
+});
+}
+
+function register(){
+alert("Connect Firebase Registration");
+}
+
+function login(){
+alert("Connect Firebase Login");
+}
+
+function addFavorite(song){
+alert(song + " added to favorites");
+}
+
+document
+.getElementById("search")
+.addEventListener("input",loadSongs);
+
+document
+.getElementById("language")
+.addEventListener("change",loadSongs);
+
+loadSongs();
+
+</script>
+
+</body>
+</html>
